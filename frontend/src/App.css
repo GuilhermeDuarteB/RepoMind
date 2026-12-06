@@ -1,0 +1,60 @@
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+}
+
+.brand {
+  color: #a78bfa;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin-bottom: 8px;
+}
+
+p {
+  color: #a1a1aa;
+}
+
+.status-card {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid #30303d;
+  border-radius: 16px;
+  background: #191923;
+  text-align: left;
+}
+
+.status-card h2 {
+  margin-top: 0;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #30303d;
+}
+
+.status-row:last-child {
+  border-bottom: none;
+}
+
+.success {
+  color: #4ade80;
+}
+
+.error {
+  color: #f87171;
+}

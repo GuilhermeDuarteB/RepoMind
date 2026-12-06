@@ -422,5 +422,14 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
+# RepoMind environment variables
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache

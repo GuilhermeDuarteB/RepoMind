@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RepoMind.Api/RepoMind.Api.csproj" />
+    <Project Path="src/RepoMind.Application/RepoMind.Application.csproj" />
+    <Project Path="src/RepoMind.Domain/RepoMind.Domain.csproj" />
+    <Project Path="src/RepoMind.Infrastructure/RepoMind.Infrastructure.csproj" />
+  </Folder>
+</Solution>
