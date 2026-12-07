@@ -1,38 +1,40 @@
 /* Estilos globais da aplicação */
+@import "./styles//global.css";
+@import "./styles/variables.css";
 
 :root {
-    font-family: Inter, Arial, sans-serif;
-    color: #F1F5F9;
-    background-color: #0B1120;
+  font-family: Inter, Arial, sans-serif;
+  color: #f1f5f9;
+  background-color: #0b1120;
 
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-width: 320px;
-    min-height: 100vh;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
 }
 
 button,
 input {
-    font: inherit;
+  font: inherit;
 }
 
 button {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 a {
-    color: #60A5FA;
-    text-decoration: none;
+  color: #60a5fa;
+  text-decoration: none;
 }
 
 #root {
-    min-height: 100vh;
+  min-height: 100vh;
 }

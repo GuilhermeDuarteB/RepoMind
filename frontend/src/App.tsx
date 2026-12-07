@@ -9,6 +9,7 @@ import {
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import WelcomePage from "./pages/WelcomePage";
+import HomePage from "./pages/HomePage";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
@@ -19,8 +20,8 @@ export default function App() {
 
                 <Route
                     path="/"
-                    element={<Navigate to="/login" replace />}
-                />
+                    element={<HomePage />} 
+                    />
 
                 <Route
                     path="/login"
@@ -43,7 +44,7 @@ export default function App() {
 
                 <Route
                     path="*"
-                    element={<Navigate to="/login" replace />}
+                    element={<Navigate to="/" replace />}
                 />
 
             </Routes>
