@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using RepoMind.Infrastructure.Identify;
+using RepoMind.Infrastructure.Identity;
 
 namespace RepoMind.Infrastructure.Persistence;
 
-public class RepoMindDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
+public class RepoMindDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid> //representa a comunicacao entre framkework e DB
 {
     public RepoMindDbContext(DbContextOptions<RepoMindDbContext> options) : base(options)
     {

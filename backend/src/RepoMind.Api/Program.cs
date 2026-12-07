@@ -1,14 +1,14 @@
 
 using Microsoft.AspNetCore.Identity;
 using RepoMind.Infrastructure;
-using RepoMind.Infrastructure.Identify;
+using RepoMind.Infrastructure.Identity;
 using RepoMind.Infrastructure.Persistence;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Controllers and API documentation
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
 builder.Services.AddOpenApi();
 
 // Database connection
@@ -29,7 +29,7 @@ builder.Services
         options.User.RequireUniqueEmail = true;
 
         // Password settings
-        options.Password.RequiredLength = 12;
+        options.Password.RequiredLength = 6;
         options.Password.RequireDigit = true;
         options.Password.RequireLowercase = true;
         options.Password.RequireUppercase = true;
@@ -65,6 +65,13 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddAuthorization();
+
+// Configura a proteção contra pedidos não autorizados
+// realizados através de outros websites.
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+});
 
 var app = builder.Build();
 
