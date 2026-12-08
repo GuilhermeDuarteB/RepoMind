@@ -1,7 +1,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { login } from "../features/auth/services/authService";
+import { login } from "../../features/auth/services/authService";
 
 export default function LoginPage() {
 

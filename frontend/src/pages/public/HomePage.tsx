@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Navbar from "../components/navigation/Navbar";
+import Navbar from "../../components/navigation/Navbar";
 
 // Página principal e pública do RepoMind.
 export default function HomePage() {

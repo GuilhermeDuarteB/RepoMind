@@ -6,10 +6,10 @@ import {
     Navigate
 } from "react-router-dom";
 
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import WelcomePage from "./pages/WelcomePage";
-import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/auth/LoginPage";
+import RegisterPage from "./pages/auth/RegisterPage";
+import WelcomePage from "./pages/onbording/WelcomePage";
+import HomePage from "./pages/public/HomePage";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 

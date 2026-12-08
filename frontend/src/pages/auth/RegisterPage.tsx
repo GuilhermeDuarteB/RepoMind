@@ -1,7 +1,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { register } from "../features/auth/services/authService";
+import { register } from "../../features/auth/services/authService";
+import Button from "../../components/buttons/LinkButton/Button";
 
 export default function RegisterPage() {
 
@@ -44,13 +45,16 @@ export default function RegisterPage() {
 
     return (
         <main>
-            <h1>Create account</h1>
+            <title>Criar Conta - RepoMind</title>
+
+            <h1>Criar Conta </h1>
+            <p>Cria uma conta para começares o teu primeiro projeto!</p>
 
             <form onSubmit={handleRegister}>
 
                 <input
                     type="text"
-                    placeholder="Full name"
+                    placeholder="Escreva o seu Nome"
                     aria-label="Full name"
                     value={fullName}
                     onChange={e => setFullName(e.target.value)}
@@ -82,9 +86,9 @@ export default function RegisterPage() {
 
                 {error && <p role="alert">{error}</p>}
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Creating account..." : "Register"}
-                </button>
+                <Button type="submit" variant="primary" loading = {loading}>
+                    {loading ? "A Criar Conta..." : "Criar Conta"}
+                </Button>
 
             </form>
 

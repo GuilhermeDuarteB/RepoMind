@@ -5,8 +5,8 @@ import {
     useOutletContext
 } from "react-router-dom";
 
-import type { UserResponse } from "../features/auth/types/auth.types";
-import { logout } from "../features/auth/services/authService";
+import type { UserResponse } from "../../features/auth/types/auth.types";
+import { logout } from "../../features/auth/services/authService";
 
 export default function WelcomePage() {
 
