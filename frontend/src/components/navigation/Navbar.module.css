@@ -3,11 +3,18 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 15px 30px;
+  background-color: var(--white);
 }
 
 .navLink {
   display: flex;
-  gap: 20px; 
+  align-items: center;
+  gap: var(--spacing-md);
   margin: 0;
   padding: 0;
+}
+
+.navLink a {
+  color: var(--color-muted);
+  text-decoration: none;
 }

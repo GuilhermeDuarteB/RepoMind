@@ -1,0 +1,61 @@
+/* Shared button properties */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+
+    padding: 14px 24px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Primary */
+
+.button.primary {
+    background-color: var(--color-primary);
+    color: var(--white);
+}
+
+.primary:hover {
+    background-color: var(--color-hover);
+}
+
+/* Outline */
+
+.outline {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-line);
+}
+
+.outline:hover {
+    background-color: var(--color-side);
+}
+
+/* Secondary */
+
+.secondary {
+    background-color: var(--color-violet-soft);
+    color: var(--color-accent-text);
+}
+
+.secondary:hover {
+    background-color: var(--color-accent);
+    color: var(--white);
+}
+
+/* Keyboard accessibility */
+
+.button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
