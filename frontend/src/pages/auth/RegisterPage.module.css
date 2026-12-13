@@ -23,27 +23,25 @@
 }
 
 .brand {
-  display: flex;
-  align-items: center;
+  display: inline-flex;
+  align-items: center; /* Centra verticalmente a imagem e o texto */
   gap: 10px;
+  width: fit-content;
+  text-decoration: none;
 }
 
-.logoBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.logo {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background-color: var(--color-primary);
-  color: var(--white);
-  font-weight: 700;
-  font-size: 0.875rem;
+  object-fit: contain;
+  display: block; /* Remove o espaço extra por baixo da imagem */
 }
 
 .brandName {
   font-weight: 600;
   font-size: 1rem;
+  line-height: 1; /* Evita que a altura da linha desvie o texto do centro */
   color: var(--color-text);
 }
 
@@ -155,14 +153,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 40px 56px;
+  padding: 100px 56px;
   background-color: var(--utility-0b1120);
-  color: var(--utility-f1f5f9);
-}
-
-.brandNameLight {
-  font-weight: 600;
-  font-size: 1rem;
   color: var(--utility-f1f5f9);
 }
 

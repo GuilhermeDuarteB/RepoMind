@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { register } from "../../features/auth/services/authService";
 import Button from "../../components/buttons/LinkButton/Button";
 import LinkButton from "../../components/buttons/LinkButton/LinkButton";
 import styles from "./RegisterPage.module.css";
+import RepoMind_icon from "../../assets/RepoMind_icon.png";
 
 const ACTIVITY_BARS = [
   { height: 22, variant: "violet" },
@@ -11,7 +12,7 @@ const ACTIVITY_BARS = [
   { height: 30, variant: "blue" },
   { height: 48, variant: "blue" },
   { height: 42, variant: "violet" },
-  { height: 58, variant: "blue" },
+  { height: 100, variant: "blue" },
   { height: 52, variant: "blue" },
   { height: 68, variant: "blue" },
   { height: 56, variant: "violet" },
@@ -52,7 +53,14 @@ export default function RegisterPage() {
       {/* COLUNA DA ESQUERDA */}
       <section className={styles.leftSide}>
         <div className={styles.formWrapper}>
-
+          <Link to="/" className={styles.brand}>
+            <img
+              src={RepoMind_icon}
+              alt="Logo do RepoMind"
+              className={styles.logo}
+            />
+            <span className={styles.brandName}>RepoMind</span>
+          </Link>
           {/* Título */}
           <div className={styles.header}>
             <h1>Criar conta</h1>
@@ -121,22 +129,13 @@ export default function RegisterPage() {
 
           {/* Divisor e OAuth planeado */}
           <div className={styles.plannedSection}>
-            <p className={styles.plannedLabel}>
-              Outras opções de acesso · Planeadas
-            </p>
-            <div className={styles.plannedBadges}>
-              <span className={styles.oauthBadge}>GitHub</span>
-              <span className={styles.oauthBadge}>Google</span>
-            </div>
+           
           </div>
         </div>
       </section>
 
       {/* COLUNA DA DIREITA */}
       <aside className={styles.rightSide}>
-        <div className={styles.brand}>
-        </div>
-
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
             <h2>
@@ -153,10 +152,7 @@ export default function RegisterPage() {
           {/* Cartão Dev Studio */}
           <div className={styles.previewCard}>
             <div className={styles.cardHeader}>
-              <div className={styles.cardTitle}>
-                <span className={styles.logoBadgeSmall}>rm</span>
-                <span>Dev Studio</span>
-              </div>
+              <div className={styles.cardTitle}></div>
               <span className={styles.workspaceTag}>Workspace</span>
             </div>
 
