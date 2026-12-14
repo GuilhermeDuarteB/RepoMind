@@ -1,21 +1,42 @@
-import { Link } from "react-router-dom";
 import Navbar from "../../components/navigation/Navbar";
+import LinkButton from "../../components/buttons/LinkButton/LinkButton";
 
-// Página principal e pública do RepoMind.
+import { useAuth } from "../../features/auth/hooks/useAuth";
+
+// apresenta a página pública do repomind
 export default function HomePage() {
-    return (    
-        <main>
-            <Navbar/>
-            
-             <title>Home Page - RepoMind</title>
 
-             
-            <h1>RepoMind</h1>
-            <p>Build. Manage. Understand.</p>
+    const { isAuthenticated, loading, error } = useAuth();
 
-            <Link to="/login">Sign in</Link>
+    return (
+        <>
+            <Navbar />
 
-            <Link to="/register">Get started</Link>
-        </main>
+            <main>
+                <title>Home Page - RepoMind</title>
+
+                <h1>RepoMind</h1>
+
+                <p>Build. Manage. Understand.</p>
+
+                {!loading && !error && (
+                    isAuthenticated ? (
+                        <LinkButton to="/workspaces" variant="primary">
+                            Abrir RepoMind
+                        </LinkButton>
+                    ) : (
+                        <>
+                            <LinkButton to="/login" variant="outline">
+                                Iniciar sessão
+                            </LinkButton>
+
+                            <LinkButton to="/register" variant="primary">
+                                Começar
+                            </LinkButton>
+                        </>
+                    )
+                )}
+            </main>
+        </>
     );
 }

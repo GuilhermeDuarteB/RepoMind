@@ -1,0 +1,45 @@
+.switcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 6px;
+    border-radius: var(--radius-lg);
+}
+
+.switcher:hover {
+    background-color: var(--color-raised);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.select {
+    width: 100%;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+
+    cursor: pointer;
+}
+
+.select option {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.role {
+    color: var(--color-muted);
+    font-size: 12px;
+}

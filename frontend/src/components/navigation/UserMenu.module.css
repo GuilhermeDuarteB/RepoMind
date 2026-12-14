@@ -1,0 +1,147 @@
+.container {
+    position: relative;
+}
+
+.trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    color: var(--color-text);
+}
+
+.trigger:hover {
+    background-color: var(--color-side);
+}
+
+.firstName {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rotated {
+    transform: rotate(180deg);
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 100;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: var(--spacing-sm);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+    animation: dropdownIn 150ms ease-out;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.userInfo strong,
+.userInfo span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.userInfo strong {
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.userInfo span {
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--color-line);
+    margin: 6px 0;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-size: 14px;
+    text-decoration: none;
+    text-align: left;
+}
+
+.item:hover {
+    background-color: var(--color-side);
+}
+
+.danger {
+    color: var(--color-error);
+}
+
+.danger:hover {
+    background-color: var(--color-danger-surface);
+}
+
+.error {
+    color: var(--color-error);
+    font-size: 12px;
+    padding: 8px;
+}
+
+.trigger:focus-visible,
+.item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .firstName {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dropdown {
+        animation: none;
+    }
+
+    .trigger {
+        transition: none;
+    }
+}

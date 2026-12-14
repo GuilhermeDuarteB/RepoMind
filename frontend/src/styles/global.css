@@ -44,3 +44,25 @@ a {
     align-items: center;
     justify-content: center;
 }
+
+/* animação de entrada das páginas */
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.page-transition {
+    animation: pageFadeIn 250ms ease-out;
+}
+
+/* respeita a preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .page-transition {
+        animation: none;
+    }
+}

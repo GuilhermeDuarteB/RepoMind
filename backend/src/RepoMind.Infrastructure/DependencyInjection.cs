@@ -6,6 +6,7 @@ using RepoMind.Infrastructure.Identity;
 using RepoMind.Infrastructure.Services;
 using RepoMind.Application.Features.Auth.Interfaces;
 using RepoMind.Application.Features.Workspaces.Interfaces;
+using RepoMind.Application.Features.Projects.Interfaces;
 
 namespace RepoMind.Infrastructure;
 
@@ -25,6 +26,8 @@ public static class DependencyInjection
         // regista o serviço de gestão de workspaces
         services.AddScoped<IWorkspaceService, WorkspaceService>();
 
+        //regista servico de gestao de projetos
+        services.AddScoped<IProjectService, ProjectService>();
         return services;
     }
 }

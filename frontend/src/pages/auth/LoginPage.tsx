@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { login } from "../../features/auth/services/authService";
+import { useAuth } from "../../features/auth/hooks/useAuth";
 import Button from "../../components/buttons/LinkButton/Button";
 import LinkButton from "../../components/buttons/LinkButton/LinkButton";
 import stylesLogin from "./LoginPage.module.css";
@@ -24,7 +24,7 @@ const ACTIVITY_BARS = [
 
 export default function LoginPage() {
   const navigate = useNavigate();
-
+  const {login} = useAuth()
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);

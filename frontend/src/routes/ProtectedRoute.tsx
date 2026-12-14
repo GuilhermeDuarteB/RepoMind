@@ -1,53 +1,27 @@
-
-import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 
-import { getCurrentUser } from "../features/auth/services/authService";
-import type { UserResponse } from "../features/auth/types/auth.types";
+import { useAuth } from "../features/auth/hooks/useAuth";
 
-// Verifica se existe uma sessão válida antes de
-// permitir o acesso às páginas protegidas.
-
+// protege as páginas que exigem autenticação
 export default function ProtectedRoute() {
 
-    const [user, setUser] =
-        useState<UserResponse | null | undefined>(undefined);
+    const { user, loading, error } = useAuth();
 
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-
-        let active = true;
-
-        getCurrentUser()
-            .then(result => {
-                if (active) {
-                    setUser(result);
-                }
-            })
-            .catch(() => {
-                if (active) {
-                    setError("Unable to verify your session.");
-                }
-            });
-
-        return () => {
-            active = false;
-        };
-
-    }, []);
-
+    // apresenta um erro quando não é possível verificar a sessão
     if (error) {
         return <p role="alert">{error}</p>;
     }
 
-    if (user === undefined) {
-        return <p>Loading...</p>;
+    // aguarda pela verificação da sessão
+    if (loading) {
+        return <p>A verificar sessão...</p>;
     }
 
+    // encaminha utilizadores não autenticados
     if (user === null) {
         return <Navigate to="/login" replace />;
     }
 
+    // permite o acesso às páginas protegidas
     return <Outlet context={user} />;
 }

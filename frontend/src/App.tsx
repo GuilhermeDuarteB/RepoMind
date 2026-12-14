@@ -1,4 +1,3 @@
-
 import {
     BrowserRouter,
     Routes,
@@ -10,40 +9,60 @@ import HomePage from "./pages/public/HomePage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 
-import WelcomePage from "./pages/onbording/WelcomePage"
+import WelcomePage from "./pages/onbording/WelcomePage";
 import CreateWorkspacePage from "./pages/onbording/CreateWorkspacePage";
 import SelectWorkspacePage from "./pages/onbording/SelectWorkspacePage";
 
 import DashboardPage from "./pages/dashboard/DashboardPage";
 
+import PageTransition from "./components/animations/PageTransition";
+
+import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
+
 import OnboardingLayout from "./layouts/OnboardingLayout";
+import DashboardLayout from "./layouts/DashboardLayout";
 
 export default function App() {
     return (
         <BrowserRouter>
+
             <Routes>
 
                 {/* rotas públicas */}
-
                 <Route
                     path="/"
-                    element={<HomePage />}
+                    element={
+                        <PageTransition>
+                            <HomePage />
+                        </PageTransition>
+                    }
                 />
 
-                <Route
-                    path="/login"
-                    element={<LoginPage />}
-                />
+                {/* rotas exclusivas para visitantes */}
+                <Route element={<GuestRoute />}>
 
-                <Route
-                    path="/register"
-                    element={<RegisterPage />}
-                />
+                    <Route
+                        path="/login"
+                        element={
+                            <PageTransition>
+                                <LoginPage />
+                            </PageTransition>
+                        }
+                    />
 
+                    <Route
+                        path="/register"
+                        element={
+                            <PageTransition>
+                                <RegisterPage />
+                            </PageTransition>
+                        }
+                    />
+
+                </Route>
 
                 {/* rotas que exigem autenticação */}
-
                 <Route element={<ProtectedRoute />}>
 
                     <Route
@@ -51,9 +70,12 @@ export default function App() {
                         element={<WelcomePage />}
                     />
 
-                    {/* páginas com o layout de onboarding */}
-
-                    <Route element={<OnboardingLayout />}>
+                    {/* páginas de onboarding */}
+                    <Route element={
+                        <PageTransition>
+                            <OnboardingLayout />
+                        </PageTransition>
+                    }>
 
                         <Route
                             path="/workspaces"
@@ -65,8 +87,16 @@ export default function App() {
                             element={<CreateWorkspacePage />}
                         />
 
+                    </Route>
+
+                    {/* páginas internas do workspace */}
+                    <Route
+                        path="/app/:workspaceId"
+                        element={<DashboardLayout />}
+                    >
+
                         <Route
-                            path="/app/:workspaceId"
+                            index
                             element={<DashboardPage />}
                         />
 
@@ -74,15 +104,14 @@ export default function App() {
 
                 </Route>
 
-
-                {/* encaminha os urls desconhecidos para a página inicial */}
-
+                {/* encaminha os endereços desconhecidos */}
                 <Route
                     path="*"
                     element={<Navigate to="/" replace />}
                 />
 
             </Routes>
+
         </BrowserRouter>
     );
-}
+}   

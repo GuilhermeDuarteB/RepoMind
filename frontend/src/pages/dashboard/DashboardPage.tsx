@@ -1,94 +1,39 @@
+import { useOutletContext } from "react-router-dom";
 
-import { useEffect, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useAuth } from "../../features/auth/hooks/useAuth";
 
-import { getWorkspaceById } from "../../features/workspaces/services/workspaceService";
+import type { WorkspaceResponse } from "../../features/workspaces/types/workspace.types";
 
-import type {
-    WorkspaceResponse
-} from "../../features/workspaces/types/workspace.types";
+import Avatar from "../../components/avatars/Avatar";
 
-// consulta e apresenta os dados do workspace selecionado
-function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
-    const [workspace, setWorkspace] =
-        useState<WorkspaceResponse | null>(null);
-
-    const [error, setError] = useState("");
-
-    // carrega os dados do workspace através do seu id
-    useEffect(() => {
-        const controller = new AbortController();
-
-        getWorkspaceById(workspaceId, controller.signal)
-            .then((result) => {
-                if (!controller.signal.aborted) {
-                    setWorkspace(result);
-                }
-            })
-            .catch((error) => {
-                if (!controller.signal.aborted) {
-                    setError(
-                        error instanceof Error
-                            ? error.message
-                            : "Não foi possível carregar o workspace."
-                    );
-                }
-            });
-
-        return () => controller.abort();
-    }, [workspaceId]);
-
-    if (error) {
-        return (
-            <section>
-                <p role="alert">{error}</p>
-
-                <Link to="/workspaces">
-                    Voltar aos workspaces
-                </Link>
-            </section>
-        );
-    }
-
-    if (!workspace) {
-        return <p role="status">A carregar workspace...</p>;
-    }
-
-    return (
-        <section>
-            <h1>{workspace.name}</h1>
-
-            <p>Bem-vindo ao teu workspace.</p>
-
-            <p>Identificador: {workspace.id}</p>
-
-            <p>Papel: {workspace.role}</p>
-
-            <p>
-                Criado em:{" "}
-                {new Date(workspace.createdAt)
-                    .toLocaleDateString("pt-PT")}
-            </p>
-
-            <Link to="/workspaces">
-                Trocar de workspace
-            </Link>
-        </section>
-    );
-}
-
-// obtém o identificador do workspace através do url
 export default function DashboardPage() {
-    const { workspaceId } = useParams();
+  const { user } = useAuth();
 
-    if (!workspaceId) {
-        return <Navigate to="/workspaces" replace />;
-    }
+  // recebe o workspace através do outlet
+  const workspace = useOutletContext<WorkspaceResponse>();
 
-    return (
-        <WorkspaceOverview
-            key={workspaceId}
-            workspaceId={workspaceId}
-        />
-    );
+  const firstName = user?.fullName.trim().split(/\s+/)[0];
+
+  return (
+    <section>
+      <title>{`${workspace.name} | RepoMind`}</title>
+      <h1>Olá, {firstName}!</h1>
+
+      <p>Bem-vindo ao teu workspace.</p>
+
+      <Avatar name={workspace.name} variant="workspace" size={64} />
+
+      <h2>{workspace.name}</h2>
+
+      <p>Permissão: {workspace.role}</p>
+
+      <p>ID: {workspace.id}</p>
+
+      <p>
+        Criado em: {new Date(workspace.createdAt).toLocaleDateString("pt-PT")}
+      </p>
+
+      <p>Aqui serão apresentados os projetos, tarefas e estatísticas.</p>
+    </section>
+  );
 }

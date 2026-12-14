@@ -1,0 +1,35 @@
+.layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+
+    min-height: 100vh;
+
+    background-color: var(--color-bg);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.content {
+    flex: 1;
+    padding: 32px;
+}
+
+.error {
+    padding: 40px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .content {
+        padding: 16px;
+    }
+}

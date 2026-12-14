@@ -1,0 +1,28 @@
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: var(--color-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+    line-height: 1;
+    user-select: none;
+}
+
+.user {
+    border-radius: 50%;
+}
+
+.workspace {
+    border-radius: var(--radius-lg);
+    background-color: var(--color-violet-soft);
+    color: var(--color-accent-text);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

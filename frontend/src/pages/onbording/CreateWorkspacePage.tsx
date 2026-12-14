@@ -50,6 +50,7 @@ export default function CreateWorkspacePage() {
 
     return (
         <section className={styles.card}>
+            <title>Cria o teu Workspace | RepoMind</title>
             <div className={styles.icon}>
                 <Layers size={26} />
             </div>
