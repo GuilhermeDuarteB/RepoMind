@@ -1,0 +1,129 @@
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    padding: 36px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-sizing: border-box;
+    box-shadow: 0 8px 30px rgb(15 23 42 / 5%);
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 24px;
+    border-radius: var(--radius-lg);
+    color: var(--color-primary);
+    background: var(--color-soft);
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    color: var(--color-text);
+}
+
+.header p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.inputGroup label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.inputGroup input {
+    width: 100%;
+    padding: 13px 14px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    outline: none;
+}
+
+.inputGroup input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-soft);
+}
+
+.inputGroup span {
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+.primaryButton {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primaryButton:hover:not(:disabled) {
+    background: var(--color-hover);
+}
+
+.primaryButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error {
+    padding: 12px;
+    margin: 0;
+    background: var(--color-danger-surface);
+    color: var(--color-error);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+}
+
+.backLink {
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.backLink:hover {
+    color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 24px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+}
