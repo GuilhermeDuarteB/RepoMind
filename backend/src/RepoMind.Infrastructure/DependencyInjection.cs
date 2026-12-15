@@ -7,6 +7,7 @@ using RepoMind.Infrastructure.Services;
 using RepoMind.Application.Features.Auth.Interfaces;
 using RepoMind.Application.Features.Workspaces.Interfaces;
 using RepoMind.Application.Features.Projects.Interfaces;
+using RepoMind.Application.Features.Tasks.Interfaces;
 
 namespace RepoMind.Infrastructure;
 
@@ -28,6 +29,9 @@ public static class DependencyInjection
 
         //regista servico de gestao de projetos
         services.AddScoped<IProjectService, ProjectService>();
+
+        // regista o serviço de gestão das tasks
+        services.AddScoped<ITaskService, TaskService>();
         return services;
     }
 }

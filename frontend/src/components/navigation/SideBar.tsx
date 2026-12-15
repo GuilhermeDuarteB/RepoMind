@@ -19,7 +19,7 @@ import type {
 import WorkspaceSwitcher from "./WorkspaceSwitcher";
 
 import logo from "../../assets/RepoMind_icon.png";
-import styles from "./Sidebar.module.css";
+import styles from "./SideBar.module.css";
 
 interface SidebarProps {
     workspace: WorkspaceResponse;
@@ -28,7 +28,6 @@ interface SidebarProps {
 
 // define as opções de navegação futuras
 const mainItems = [
-    { label: "Projetos", icon: Layers },
     { label: "Tarefas e issues", icon: ListChecks },
     { label: "Repositórios", icon: GitBranch },
     { label: "Documentação", icon: BookOpen },
@@ -68,6 +67,7 @@ export default function Sidebar({
                 aria-label="Navegação do workspace"
             >
 
+                {/* visão geral */}
                 <NavLink
                     to={`/app/${workspace.id}`}
                     end
@@ -81,6 +81,20 @@ export default function Sidebar({
                     <span>Visão geral</span>
                 </NavLink>
 
+                {/* gestão dos projetos */}
+                <NavLink
+                    to={`/app/${workspace.id}/projects`}
+                    className={({ isActive }) =>
+                        `${styles.link} ${
+                            isActive ? styles.active : ""
+                        }`
+                    }
+                >
+                    <Layers size={19} />
+                    <span>Projetos</span>
+                </NavLink>
+
+                {/* apresenta as opções ainda indisponíveis */}
                 {mainItems.map(({ label, icon: Icon }) => (
                     <button
                         key={label}
@@ -96,6 +110,7 @@ export default function Sidebar({
 
                 <div className={styles.divider} />
 
+                {/* navegação secundária */}
                 {secondaryItems.map(({ label, icon: Icon }) => (
                     <button
                         key={label}

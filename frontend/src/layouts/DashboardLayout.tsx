@@ -6,7 +6,7 @@ import {
     useParams
 } from "react-router-dom";
 
-import Sidebar from "../components/navigation/Sidebar";
+import Sidebar from "../components/navigation/SideBar";
 import Topbar from "../components/navigation/TopBar";
 import PageTransition from "../components/animations/PageTransition";
 

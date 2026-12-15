@@ -27,6 +27,9 @@ public class RepoMindDbContext
     // permite consultar e manipular os projetos
     public DbSet<Project> Projects => Set<Project>();
 
+    // permite consultar e manipular as tarefas
+    public DbSet<ProjectTask> ProjectTasks => Set<ProjectTask>();
+
     // configura as tabelas, colunas e relações
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -40,9 +43,7 @@ public class RepoMindDbContext
             .IsRequired();
 
 
-        // ==========================
-        // workspaces
-        // ==========================
+        //workspaces
 
         builder.Entity<Workspace>(entity =>
         {
@@ -77,10 +78,7 @@ public class RepoMindDbContext
         });
 
 
-        // ==========================
-        // workspace members
-        // ==========================
-
+        //workspoace members
         builder.Entity<WorkspaceMember>(entity =>
         {
             // define o nome da tabela
@@ -122,9 +120,7 @@ public class RepoMindDbContext
         });
 
 
-        // ==========================
-        // projects
-        // ==========================
+        //projects
 
         builder.Entity<Project>(entity =>
         {
@@ -186,6 +182,75 @@ public class RepoMindDbContext
             {
                 p.WorkspaceId,
                 p.DeletedAt
+            });
+        });
+        //tasks
+        // configura a entidade project task
+        builder.Entity<ProjectTask>(entity =>
+        {
+            entity.ToTable("project_tasks");
+
+            entity.HasKey(t => t.Id);
+
+            entity.Property(t => t.Id)
+                .HasColumnName("id");
+
+            entity.Property(t => t.WorkspaceId)
+                .HasColumnName("workspace_id");
+
+            entity.Property(t => t.ProjectId)
+                .HasColumnName("project_id");
+
+            entity.Property(t => t.Title)
+                .HasColumnName("title")
+                .HasMaxLength(160)
+                .IsRequired();
+
+            entity.Property(t => t.Description)
+                .HasColumnName("description")
+                .HasMaxLength(2000);
+
+            entity.Property(t => t.Status)
+                .HasColumnName("status")
+                .HasConversion<short>();
+
+            entity.Property(t => t.Priority)
+                .HasColumnName("priority")
+                .HasConversion<short>();
+
+            entity.Property(t => t.DueAt)
+                .HasColumnName("due_at");
+
+            entity.Property(t => t.CreatedAt)
+                .HasColumnName("created_at");
+
+            entity.Property(t => t.UpdatedAt)
+                .HasColumnName("updated_at");
+
+            entity.Property(t => t.DeletedAt)
+                .HasColumnName("deleted_at");
+
+            // garante que a tarefa pertence ao projeto e workspace corretos
+            entity.HasOne<Project>()
+                .WithMany()
+                .HasForeignKey(t => new
+                {
+                    t.WorkspaceId,
+                    t.ProjectId
+                })
+                .HasPrincipalKey(p => new
+                {
+                    p.WorkspaceId,
+                    p.Id
+                })
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // facilita a listagem das tarefas de um projeto
+            entity.HasIndex(t => new
+            {
+                t.WorkspaceId,
+                t.ProjectId,
+                t.DeletedAt
             });
         });
     }

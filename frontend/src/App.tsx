@@ -15,6 +15,10 @@ import SelectWorkspacePage from "./pages/onbording/SelectWorkspacePage";
 
 import DashboardPage from "./pages/dashboard/DashboardPage";
 
+import ProjectsPage from "./pages/dashboard/projects/ProjectsPage";
+import ProjectDetailsPage from "./pages/dashboard/projects/ProjectDetailPage";
+import ProjectFormPage from "./pages/dashboard/projects/ProjectFormPage";
+
 import PageTransition from "./components/animations/PageTransition";
 
 import GuestRoute from "./routes/GuestRoute";
@@ -95,9 +99,34 @@ export default function App() {
                         element={<DashboardLayout />}
                     >
 
+                        {/* visão geral */}
                         <Route
                             index
                             element={<DashboardPage />}
+                        />
+
+                        {/* listagem dos projetos */}
+                        <Route
+                            path="projects"
+                            element={<ProjectsPage />}
+                        />
+
+                        {/* criação de um projeto */}
+                        <Route
+                            path="projects/new"
+                            element={<ProjectFormPage />}
+                        />
+
+                        {/* consulta de um projeto */}
+                        <Route
+                            path="projects/:projectId"
+                            element={<ProjectDetailsPage />}
+                        />
+
+                        {/* edição de um projeto */}
+                        <Route
+                            path="projects/:projectId/edit"
+                            element={<ProjectFormPage />}
                         />
 
                     </Route>
@@ -114,4 +143,4 @@ export default function App() {
 
         </BrowserRouter>
     );
-}   
+}
