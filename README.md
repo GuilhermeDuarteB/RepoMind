@@ -1,338 +1,88 @@
-
-<div align="center">
-
 # RepoMind
 
-### Build. Manage. Understand.
+RepoMind is a web app for organising software projects. Create a workspace, add a project and keep its tasks, priorities and deadlines together.
 
-**Your entire software development workflow, in one intelligent workspace.**
+I’m building RepoMind as my final project for the Software Development course at ISTEC. The interface is in Portuguese.
 
-[![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+## What works today
 
-[About](#about) •
-[Features](#planned-features) •
-[Technology Stack](#technology-stack) •
-[Architecture](#architecture) •
-[Roadmap](#development-roadmap)
+- Register, sign in with email and password, and sign out.
+- Create workspaces and switch between them. The creator becomes the owner.
+- Create, search, view, edit and soft-delete projects.
+- Create and list tasks. Each task starts in `Backlog` with a priority and can include a description and due date.
 
-</div>
+The API checks workspace permissions. Viewers have read-only access. Members can create and edit projects and add tasks. Owners and admins can also delete projects.
 
----
+## Run locally
 
-## About
+Use PowerShell from the repository root. You’ll need the .NET 10 SDK, Node.js 24 with npm, and Docker Desktop with Docker Compose. Docker runs PostgreSQL 18. The API and frontend run in separate terminals.
 
-**RepoMind** is a modern Software as a Service (SaaS) platform designed to simplify the management, organization, and understanding of software development projects.
+### 1. Set up PostgreSQL
 
-The platform aims to bring repositories, project management, technical documentation, team collaboration, and development analytics together in a single workspace.
+Start Docker Desktop and create the local configuration file if it is missing.
 
-By combining traditional software development tools with optional artificial intelligence capabilities, RepoMind helps developers spend less time managing information and more time building software.
-
-This project is being developed as a university final project, with a strong focus on modern software engineering practices, scalable architecture, user experience, and practical AI integration.
-
-## Our Vision
-
-Software development should not require constant switching between disconnected tools.
-
-RepoMind is built around five core principles:
-
-- **Organize** — Manage projects, repositories, tasks, and milestones.
-- **Collaborate** — Bring developers and teams into shared workspaces.
-- **Understand** — Explore codebases, dependencies, and software architecture.
-- **Document** — Create and maintain accessible technical documentation.
-- **Improve** — Use development analytics and AI-powered insights to support better decisions.
-
-Artificial intelligence is designed to enhance the platform, not replace its core functionality.
-
-## Planned Features
-
-### Workspaces & Authentication
-
-- User registration and authentication.
-- Personal and collaborative workspaces.
-- Team invitations and member management.
-- Role-based access control.
-- Workspace-level data isolation.
-- User profiles and preferences.
-
-### Project Management
-
-- Project creation and management.
-- Interactive Kanban boards.
-- Task priorities, labels, and deadlines.
-- Task assignments and comments.
-- Milestones and project progress tracking.
-- Activity history.
-- Bug and issue tracking.
-
-### GitHub Integration
-
-- Secure GitHub account integration.
-- Repository import and synchronization.
-- Repository file exploration.
-- Commit and branch history.
-- Pull request and issue visualization.
-- Programming language statistics.
-- GitHub webhook integration.
-
-### Documentation Hub
-
-- Project-specific documentation.
-- Markdown editor.
-- Technical documentation organization.
-- Architecture Decision Records (ADRs).
-- Installation and configuration guides.
-- Documentation history and revisions.
-
-### Architecture Explorer
-
-- Interactive software architecture diagrams.
-- Component and module visualization.
-- Dependency relationships.
-- Technology stack identification.
-- Architecture documentation.
-
-### Development Analytics
-
-- Project progress overview.
-- Commit activity statistics.
-- Task completion metrics.
-- Repository language distribution.
-- Milestone progress.
-- Development activity reports.
-
-### AI-Powered Features
-
-- Context-aware repository assistant.
-- Code explanation.
-- Intelligent project insights.
-- Task recommendations.
-- Technical documentation generation.
-- Release notes generation.
-- Semantic search across project information.
-
-AI-generated content will be presented for user review before being applied to project data.
-
-### SaaS Features
-
-- Multi-tenant architecture.
-- Workspace-based permissions.
-- Subscription plans.
-- Feature usage limits.
-- Administrative dashboard.
-- Audit logs.
-- Usage monitoring.
-
-## Technology Stack
-
-The following technologies represent the initial planned stack.
-
-| Layer | Technologies |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| UI & Styling | Tailwind CSS, shadcn/ui, Lucide Icons |
-| Routing | React Router |
-| Server State | TanStack Query |
-| Forms & Validation | React Hook Form, Zod |
-| Backend | C#, ASP.NET Core Web API, .NET 10 |
-| ORM | Entity Framework Core |
-| Database | PostgreSQL |
-| Database Provider | Npgsql |
-| Authentication | ASP.NET Core Identity |
-| API Documentation | OpenAPI, Scalar |
-| Real-time Communication | SignalR |
-| GitHub Integration | GitHub REST API, GitHub Apps |
-| Artificial Intelligence | Microsoft.Extensions.AI |
-| Semantic Search | PostgreSQL, pgvector |
-| Background Processing | .NET Hosted Services |
-| Data Visualization | Recharts |
-| Architecture Visualization | React Flow |
-| Kanban Interactions | dnd-kit |
-| Code Visualization | Monaco Editor |
-| Documentation | Markdown |
-| Backend Testing | xUnit |
-| Frontend Testing | Vitest, React Testing Library |
-| End-to-End Testing | Playwright |
-| Infrastructure | Docker, Docker Compose |
-| CI/CD | GitHub Actions |
-| UI/UX Design | Figma |
-| Version Control | Git, GitHub |
-
-## Architecture
-
-RepoMind will initially follow a modular monolith architecture with a clear separation of responsibilities.
-
-The backend will be organized into independent application modules, while the frontend will use a feature-based structure.
-
-```text
-React Frontend
-       |
-       | HTTPS / REST API
-       |
-ASP.NET Core Web API
-       |
-       +-- Authentication
-       +-- Workspaces
-       +-- Projects
-       +-- Tasks
-       +-- Repositories
-       +-- Documentation
-       +-- Analytics
-       +-- AI Integration
-       |
-PostgreSQL Database
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-### Planned Repository Structure
+For a new database, replace `your_local_password` in `.env` with a long random password using letters and numbers. For an existing volume, use the original password. Never commit `.env`.
 
-```text
-RepoMind/
-|
-|-- .github/
-|   `-- workflows/
-|
-|-- backend/
-|   |-- src/
-|   |   |-- RepoMind.Api/
-|   |   |-- RepoMind.Application/
-|   |   |-- RepoMind.Domain/
-|   |   `-- RepoMind.Infrastructure/
-|   |
-|   |-- tests/
-|   |   |-- RepoMind.UnitTests/
-|   |   `-- RepoMind.IntegrationTests/
-|   |
-|   `-- RepoMind.slnx
-|
-|-- frontend/
-|
-|-- docs/
-|   |-- architecture/
-|   |-- design/
-|   |-- database/
-|   `-- screenshots/
-|
-|-- docker-compose.yml
-|-- .env.example
-|-- .gitignore
-|-- LICENSE
-`-- README.md
+```powershell
+docker compose up -d --wait
+$dbPassword = (Get-Content .env -Raw | ConvertFrom-StringData).POSTGRES_PASSWORD
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=127.0.0.1;Port=5433;Database=repomind;Username=repomind;Password=$dbPassword" --project backend/src/RepoMind.Api
+Remove-Variable dbPassword
 ```
 
-## Development Roadmap
+### 2. Apply migrations and start the API
 
-### Phase 1 — Project Foundation
+Use the same PowerShell terminal.
 
-- [ ] Initialize repository.
-- [ ] Configure React and TypeScript.
-- [ ] Initialize ASP.NET Core Web API.
-- [ ] Configure PostgreSQL.
-- [ ] Configure Docker Compose.
-- [ ] Establish application architecture.
-- [ ] Create the initial design system.
+```powershell
+$env:ASPNETCORE_ENVIRONMENT = "Development"
+dotnet tool restore
+dotnet ef database update --project backend/src/RepoMind.Infrastructure --startup-project backend/src/RepoMind.Api
+dotnet run --project backend/src/RepoMind.Api --no-launch-profile -- --urls http://localhost:5000
+```
 
-### Phase 2 — Authentication & Workspaces
+Open [the health endpoint](http://localhost:5000/api/health). Look for `Healthy` and `Connected`. Leave this terminal running.
 
-- [ ] User registration and login.
-- [ ] User profiles.
-- [ ] Workspace management.
-- [ ] Team invitations.
-- [ ] Roles and permissions.
+### 3. Start the frontend
 
-### Phase 3 — Project Management
+Open a second terminal at the repository root.
 
-- [ ] Project CRUD.
-- [ ] Task management.
-- [ ] Kanban boards.
-- [ ] Comments and labels.
-- [ ] Milestones.
-- [ ] Project dashboard.
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
 
-### Phase 4 — GitHub Integration
+Open [RepoMind](http://localhost:5173). Register and sign in, then create your first workspace. Select **Projetos** → **Novo projeto**, save the project and choose **Nova tarefa**. Refresh the page to check that the task was saved. No seed data or shared account is required.
 
-- [ ] GitHub App authentication.
-- [ ] Repository import.
-- [ ] Repository synchronization.
-- [ ] File explorer.
-- [ ] Commit and branch history.
-- [ ] Webhook processing.
+### Returning to the project
 
-### Phase 5 — Documentation & Analytics
+Start Docker Desktop, run `docker compose up -d --wait` and repeat steps 2 and 3. This also applies new migrations after a `git pull`. Skip `npm ci` if the dependencies are already installed and unchanged.
 
-- [ ] Markdown documentation editor.
-- [ ] Architecture explorer.
-- [ ] Project analytics.
-- [ ] Development activity reports.
+If Vite reports `ECONNREFUSED` for `/api/auth/me`, check the API terminal and the health endpoint. Vite forwards `/api` requests to port `5000`.
 
-### Phase 6 — Artificial Intelligence
+On case-sensitive systems, the stylesheet import in [TopBar.tsx](frontend/src/components/navigation/TopBar.tsx) must match `./TopBar.module.css` exactly.
 
-- [ ] AI service abstraction.
-- [ ] Context-aware repository assistant.
-- [ ] Code explanation.
-- [ ] Documentation generation.
-- [ ] Intelligent task recommendations.
-- [ ] Semantic search.
+## Code structure
 
-### Phase 7 — SaaS & Production
+- The [frontend](frontend/src) uses React, TypeScript, Vite, React Router and CSS Modules.
+- The [backend](backend/src) uses C#, ASP.NET Core Identity, Entity Framework Core and PostgreSQL. The four projects separate API controllers, application contracts, domain entities and infrastructure.
+- [Database migrations](backend/src/RepoMind.Infrastructure/Persistence/Migrations) define the schema. [Docker Compose](docker-compose.yml) maps local port `5433` to PostgreSQL port `5432`.
 
-- [ ] Subscription plan simulation.
-- [ ] Administrative dashboard.
-- [ ] Automated testing.
-- [ ] Security and performance improvements.
-- [ ] CI/CD pipelines.
-- [ ] Deployment.
-- [ ] Final project documentation.
+## Roadmap
 
-## Getting Started
+- Edit, delete and move tasks through a Kanban board.
+- Invite members, manage roles and assign tasks.
+- Add email confirmation and password recovery. Accounts need a confirmed email outside development.
+- Optionally link a GitHub repository to each project and show its recent activity.
+- Add workspace metrics, project documentation and email reports.
+- Explore architecture diagrams and an optional AI assistant for code and documentation.
+- Automate tests and builds before deployment.
 
-RepoMind is currently in its initial development stage.
+## Author and license
 
-Installation instructions, environment configuration, and deployment documentation will be added as the application evolves.
-
-## Security & Privacy
-
-RepoMind aims to follow secure software development practices, including:
-
-- Secure authentication.
-- Workspace-level authorization.
-- Tenant data isolation.
-- Least-privilege GitHub permissions.
-- Protected API credentials.
-- Input validation.
-- Audit logging.
-- Explicit authorization before processing private repository content with external AI services.
-
-Sensitive credentials must never be committed to the repository.
-
-## Project Status
-
-RepoMind is currently under active development as a university final project.
-
-Features, architecture, and technology choices may evolve throughout the development process.
-
-## Author
-
-**Guilherme Duarte**
-
-[GitHub](https://github.com/GuilhermeDuarteB)
-
-## License
-
-This project is licensed under the MIT License.
-
-See the [LICENSE](LICENSE) file for more information.
-
----
-
-<div align="center">
-
-**RepoMind — Build better software, together.**
-
-Developed with curiosity, dedication, and a passion for software engineering.
-
-</div>
+[Guilherme Duarte](https://github.com/GuilhermeDuarteB) · [MIT License](LICENSE)
